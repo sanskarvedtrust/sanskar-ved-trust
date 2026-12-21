@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>संस्कार वेद कला एवं संस्कृति चैरिटेबल ट्रस्ट — आधिकारिक पोर्टल</title>
   <!-- Google Fonts: Noto Sans Devanagari for crisp Hindi typography -->
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#C2410C">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1939,5 +1941,12 @@
       renderAdminCorrections();
     }
   </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
 </body>
 </html>
