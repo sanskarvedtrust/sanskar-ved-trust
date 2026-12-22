@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>संस्कार वेद कला एवं संस्कृति चैरिटेबल ट्रस्ट — आधिकारिक पोर्टल</title>
+  <meta name="theme-color" content="#6b1d2f" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: { DEFAULT: '#6b1d2f', dark: '#4d1421', light: '#8a2a40' },
+            saffron: { DEFAULT: '#c85a17', dark: '#a3460e', light: '#fef3e8' },
+            gold: { DEFAULT: '#d4af37', light: '#faf3d7' },
+            cream: { DEFAULT: '#fffdf9', soft: '#fbf6ee' }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+      background-color: #fffdf9;
+      color: #2b1810;
+      -webkit-font-smoothing: antialiased;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .cert-border {
+      border: 6px double #6b1d2f;
+      box-shadow: inset 0 0 0 3px #d4af37;
+      background: linear-gradient(180deg, #fffdf9 0%, #fbf6ee 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-zone, #print-zone * { visibility: visible !important; }
+      #print-zone {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 16px !important;
+        background: #fff !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-[#2b1810] overflow-x-hidden">
+
+  <!-- Toast Message Container (Zero alert/confirm usage) -->
+  <div id="toast-box" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-xs w-[calc(100%-2rem)] pointer-events-none no-print"></div>
+
+  <!-- Header -->
+  <header class="bg-white border-b-2 border-gold shadow-sm sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3">
+      <div class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer" onclick="navigateTo('home')">
+        <div id="header-logo" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-maroon bg-cream-soft flex items-center justify-center overflow-hidden shrink-0 shadow-sm"></div>
+        <div class="min-w-0 flex-1">
+          <h1 id="hdr-trust-name" class="text-sm sm:text-lg font-extrabold text-maroon leading-snug">संस्कार वेद कला एवं संस्कृति चैरिटेबल ट्रस्ट</h1>
+          <p id="hdr-trust-tagline" class="text-[11px] sm:text-xs font-semibold text-saffron leading-snug">संस्कारों से सजे स्वर, मंच पर निखरती प्रतिभा।</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive Nav Bar -->
+    <nav class="bg-maroon text-white">
+      <div class="max-w-7xl mx-auto px-2 sm:px-4 flex items-center gap-1 overflow-x-auto no-scrollbar py-2">
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap bg-saffron text-white">मुख्य पृष्ठ</button>
+        <button type="button" data-nav="trust" onclick="navigateTo('trust')" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-white/10">ट्रस्ट व न्यासी मंडल</button>
+        <button type="button" data-nav="apply" onclick="navigateTo('apply')" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-white/10">ऑनलाइन आवेदन</button>
+        <button type="button" data-nav="donations" onclick="navigateTo('donations')" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-white/10">दान विवरण</button>
+        <button type="button" data-nav="status" onclick="navigateTo('status')" class="nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-white/10">स्थिति व प्रमाण-पत्र</button>
+        <button type="button" onclick="openOfficerModal()" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap bg-gold/20 border border-gold/60 text-gold-light hover:bg-gold/30 transition shrink-0 ml-1">अधिकारी लॉगिन</button>
+      </div>
+    </nav>
+
+    <!-- Live Notice Ticker -->
+    <div id="notice-bar" class="bg-saffron-light border-b border-gold/50 py-1.5 overflow-hidden">
+      <div class="marquee-wrap flex items-center">
+        <span class="px-3 py-0.5 ml-3 rounded-full bg-saffron text-white text-[11px] font-bold shrink-0 z-10">सूचना</span>
+        <div class="overflow-hidden flex-1 ml-2">
+          <div id="notice-track" class="marquee-track text-xs font-semibold text-maroon gap-12"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="rounded-3xl bg-gradient-to-br from-maroon via-maroon-dark to-[#3d0f1a] text-white p-6 sm:p-10 shadow-xl border-b-4 border-gold relative overflow-hidden">
+        <div class="relative z-10 flex flex-col md:flex-row items-center gap-6">
+          <div id="hero-logo" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border-4 border-gold flex items-center justify-center overflow-hidden shrink-0 shadow-lg"></div>
+          <div class="text-center md:text-left space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-gold/20 border border-gold text-gold-light text-xs font-bold">
+              Sanskar Ved Art &amp; Culture Charitable Trust
+            </span>
+            <h2 id="hero-title" class="text-2xl sm:text-4xl font-extrabold leading-tight">संस्कार वेद कला एवं संस्कृति चैरिटेबल ट्रस्ट</h2>
+            <p id="hero-tagline" class="text-sm sm:text-lg text-amber-100 font-semibold">संस्कारों से सजे स्वर, मंच पर निखरती प्रतिभा।</p>
+            <p id="hero-address" class="text-xs sm:text-sm text-white/85">ग्राम चक बरारी, पोस्ट बिलंदा, फतेहपुर सदर, जनपद फतेहपुर (उ.प्र.)</p>
+            <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-2.5">
+              <button type="button" onclick="openApplyWith('Sadasya')" class="px-5 py-2.5 rounded-xl bg-saffron hover:bg-saffron-dark text-white text-xs sm:text-sm font-bold shadow-md transition">ऑनलाइन आवेदन करें</button>
+              <button type="button" onclick="openApplyWith('Donations')" class="px-5 py-2.5 rounded-xl bg-gold hover:bg-amber-400 text-maroon-dark text-xs sm:text-sm font-extrabold shadow-md transition">आर्थिक सहयोग / दान</button>
+              <button type="button" onclick="navigateTo('status')" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/40 text-white text-xs sm:text-sm font-bold transition">स्थिति व प्रमाण-पत्र</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrolling Verified Donor Honor Roll (Toggleable from Admin) -->
+      <div id="donor-board-section" class="bg-white rounded-2xl border border-gold/60 shadow-sm overflow-hidden">
+        <div class="bg-cream-soft px-4 py-2 border-b border-gold/40 flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-extrabold text-maroon">सम्मानित दानदाता पटल (सत्यापित सहयोग)</span>
+          <button type="button" onclick="navigateTo('donations')" class="text-xs font-bold text-saffron hover:underline">पूरा दान विवरण देखें &rarr;</button>
+        </div>
+        <div class="marquee-wrap py-3 overflow-hidden">
+          <div id="donor-marquee-track" class="marquee-track gap-4 px-4"></div>
+        </div>
+      </div>
+
+      <!-- Compact Managing Trustee Message Card -->
+      <div class="bg-white rounded-3xl border border-gold/50 shadow-sm p-5 sm:p-7 flex flex-col sm:flex-row items-center sm:items-start gap-5">
+        <div id="home-mt-photo" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-2 border-gold bg-cream-soft flex items-center justify-center overflow-hidden shrink-0 shadow"></div>
+        <div class="space-y-2.5 text-center sm:text-left">
+          <div class="inline-block px-3 py-0.5 rounded-full bg-saffron-light text-saffron text-xs font-bold">प्रबंध न्यासी का उद्देश्य एवं संदेश</div>
+          <p id="home-mt-msg" class="text-sm sm:text-base text-stone-700 leading-relaxed"></p>
+          <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p id="home-mt-name" class="text-sm font-extrabold text-maroon">पंकज कुमार</p>
+              <p id="home-mt-role" class="text-xs font-semibold text-saffron">प्रबंध न्यासी एवं कोषाध्यक्ष</p>
+            </div>
+            <button type="button" onclick="navigateTo('trust')" class="text-xs font-bold text-maroon hover:text-saffron underline underline-offset-4">ट्रस्ट व पूरा न्यासी मंडल देखें &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 Finalized Kala Vibhag Grid -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-maroon">अंतिम रूप से स्वीकृत 12 कला विभाग</h3>
+            <p class="text-xs sm:text-sm text-stone-600">किसी भी विभाग पर क्लिक करें और सीधे उसी विभाग के लिए ऑनलाइन आवेदन करें।</p>
+          </div>
+        </div>
+        <div id="home-depts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: TRUST & NYASI MANDAL -->
+    <section id="page-trust" class="page-section hidden space-y-8">
+      <div class="bg-white rounded-3xl border border-gold/50 p-6 sm:p-8 shadow-sm space-y-4">
+        <h2 class="text-2xl font-extrabold text-maroon border-b border-gold/40 pb-3">संस्थागत परिचय एवं उद्देश्य</h2>
+        <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
+          <strong>संस्कार वेद कला एवं संस्कृति चैरिटेबल ट्रस्ट</strong> एक गैर-लाभकारी, समावेशी एवं सांस्कृतिक पहल है, जिसका उद्देश्य हर आयु वर्ग एवं दिव्यांगजनों के भीतर छिपी कलात्मक प्रतिभा को पहचानना, उन्हें संस्कार व अनुशासन के साथ निखारना, निष्पक्ष मंच प्रदान करना तथा भारतीय संगीत, साहित्य, लोक एवं दृश्य कलाओं का संरक्षण करना है।
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-xs sm:text-sm">
+          <div class="bg-cream-soft rounded-2xl p-4 border border-gold/30">
+            <p class="font-bold text-saffron">पता</p>
+            <p id="trust-address" class="font-semibold text-maroon mt-1">ग्राम चक बरारी, पोस्ट बिलंदा, फतेहपुर सदर, जनपद फतेहपुर (उ.प्र.)</p>
+          </div>
+          <div class="bg-cream-soft rounded-2xl p-4 border border-gold/30">
+            <p class="font-bold text-saffron">संस्थापक / प्रबंध न्यासी एवं कोषाध्यक्ष</p>
+            <p id="trust-founder" class="font-semibold text-maroon mt-1">पंकज कुमार</p>
+          </div>
+          <div class="bg-cream-soft rounded-2xl p-4 border border-gold/30">
+            <p class="font-bold text-saffron">आधिकारिक ईमेल</p>
+            <p id="trust-email" class="font-semibold text-maroon mt-1 break-all">Sanskarvedtrust@gmail.com</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Managing Trustee Full Mission Card -->
+      <div class="bg-gradient-to-br from-cream-soft to-white rounded-3xl border-2 border-gold/60 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center md:items-start gap-6">
+        <div id="trust-mt-photo" class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl border-4 border-gold bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-md"></div>
+        <div class="space-y-3 text-center md:text-left">
+          <span class="inline-block px-3 py-1 rounded-full bg-maroon text-white text-xs font-bold">प्रबंध न्यासी का उद्देश्य एवं संदेश</span>
+          <p id="trust-mt-msg" class="text-sm sm:text-base text-stone-800 leading-relaxed whitespace-pre-line"></p>
+          <div class="pt-2">
+            <p id="trust-mt-name" class="text-base font-extrabold text-maroon">पंकज कुमार</p>
+            <p id="trust-mt-role" class="text-xs sm:text-sm font-bold text-saffron">प्रबंध न्यासी एवं कोषाध्यक्ष</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nyasi Mandal Showcase -->
+      <div class="space-y-4">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-maroon">न्यासी मंडल (Board of Trustees)</h3>
+        <div id="trustees-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- 12 Department Heads Showcase -->
+      <div class="space-y-4">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-maroon">12 कला विभाग अध्यक्ष</h3>
+        <div id="dept-heads-showcase" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: ONLINE APPLICATION FORMS -->
+    <section id="page-apply" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-gold/50 shadow-sm p-5 sm:p-8 space-y-6">
+        <div class="space-y-1">
+          <h2 class="text-2xl font-extrabold text-maroon">ऑनलाइन आवेदन प्रपत्र</h2>
+          <p class="text-xs sm:text-sm text-stone-600">कृपया अपनी श्रेणी चुनें और सही विवरण भरें। सबमिट होने पर आपको एक संदर्भ संख्या (RefID / ReceiptID) प्राप्त होगी।</p>
+        </div>
+
+        <!-- Form Category Tabs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" onclick="switchApplyTab('sadasya')" id="atab-sadasya" class="atab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-maroon bg-maroon text-white">सदस्य / प्रतिभागी</button>
+          <button type="button" onclick="switchApplyTab('nyasi')" id="atab-nyasi" class="atab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-gold/60 bg-cream-soft text-maroon">न्यासी / सहयोगी</button>
+          <button type="button" onclick="switchApplyTab('donations')" id="atab-donations" class="atab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-gold/60 bg-cream-soft text-maroon">आर्थिक सहयोग / दान</button>
+          <button type="button" onclick="switchApplyTab('corrections')" id="atab-corrections" class="atab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-gold/60 bg-cream-soft text-maroon">त्रुटि सुधार अनुरोध</button>
+        </div>
+
+        <!-- Form 1: Sadasya / Pratibhagi -->
+        <form id="form-sadasya" onsubmit="submitForm(event, 'sadasya')" class="apply-form grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">आवेदन का प्रकार *</label>
+            <select name="subType" required class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm bg-white focus:border-maroon outline-none">
+              <option value="Sadasya">सदस्य (Sadasya)</option>
+              <option value="Pratibhagi">प्रतिभागी / प्रतियोगिता (Pratibhagi)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">कला विभाग चुनें *</label>
+            <select id="apply-dept-select" name="department" required class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm bg-white focus:border-maroon outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">पूरा नाम *</label>
+            <input type="text" name="name" required placeholder="अपना पूरा नाम लिखें" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">पिता / अभिभावक का नाम *</label>
+            <input type="text" name="fatherName" required placeholder="पिता / अभिभावक का नाम" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" name="mobile" required pattern="[0-9]{10}" maxlength="10" placeholder="उदा. 9876543210" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">ईमेल (वैकल्पिक)</label>
+            <input type="email" name="email" placeholder="example@gmail.com" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">शहर / जनपद *</label>
+            <input type="text" name="city" required placeholder="उदा. फतेहपुर" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">आयु वर्ग *</label>
+            <select name="ageGroup" required class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm bg-white focus:border-maroon outline-none">
+              <option value="बाल वर्ग (5-12 वर्ष)">बाल वर्ग (5-12 वर्ष)</option>
+              <option value="किशोर वर्ग (13-18 वर्ष)">किशोर वर्ग (13-18 वर्ष)</option>
+              <option value="युवा / ओपन वर्ग (19+ वर्ष)">युवा / ओपन वर्ग (19+ वर्ष)</option>
+              <option value="दिव्यांगजन विशेष वर्ग">दिव्यांगजन विशेष वर्ग</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-maroon mb-1">कला अनुभव / प्रतियोगिता का नाम (वैकल्पिक)</label>
+            <input type="text" name="experience" placeholder="उदा. शास्त्रीय गायन / लोक नृत्य / विद्यालय स्तर" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div class="sm:col-span-2 pt-2">
+            <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-sm shadow-md transition">आवेदन जमा करें</button>
+          </div>
+        </form>
+
+        <!-- Form 2: Nyasi / Sahyogi -->
+        <form id="form-nyasi" onsubmit="submitForm(event, 'nyasi')" class="apply-form hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">आवेदन का प्रकार *</label>
+            <select name="subType" required class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm bg-white focus:border-maroon outline-none">
+              <option value="Nyasi">न्यासी / पदाधिकारी (Nyasi)</option>
+              <option value="Sahyogi">सहयोगी / स्वयंसेवक (Sahyogi)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">इच्छित पद / सहयोग क्षेत्र *</label>
+            <input type="text" name="role" required placeholder="उदा. सह-न्यासी / मंच व्यवस्था / स्वयंसेवक" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">पूरा नाम *</label>
+            <input type="text" name="name" required placeholder="अपना पूरा नाम लिखें" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">पिता / अभिभावक का नाम</label>
+            <input type="text" name="fatherName" placeholder="पिता / अभिभावक का नाम" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" name="mobile" required pattern="[0-9]{10}" maxlength="10" placeholder="उदा. 9876543210" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">शहर / जनपद *</label>
+            <input type="text" name="city" required placeholder="उदा. फतेहपुर" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-maroon mb-1">संबंधित कला विभाग (वैकल्पिक)</label>
+            <select id="apply-dept-sahyogi" name="department" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm bg-white focus:border-maroon outline-none"></select>
+          </div>
+          <div class="sm:col-span-2 pt-2">
+            <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-sm shadow-md transition">आवेदन जमा करें</button>
+          </div>
+        </form>
+
+        <!-- Form 3: Donations -->
+        <form id="form-donations" onsubmit="submitForm(event, 'donations')" class="apply-form hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2 bg-saffron-light border border-gold/60 rounded-2xl p-3.5 text-xs text-maroon">
+            <strong>पारदर्शिता सूचना:</strong> सत्यापन के बाद ही आपका नाम एवं राशि सार्वजनिक <strong>दान विवरण</strong> पटल पर प्रदर्शित की जाएगी। आपका मोबाइल नंबर और पूर्ण UTR संख्या सदैव गोपनीय रहेगी।
+          </div>
+
+          <!-- QR & Payment Details Card (editable from Admin) -->
+          <div id="donation-payment-card" class="sm:col-span-2 bg-cream-soft border border-gold/60 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+            <div id="donation-qr-box" class="w-28 h-28 rounded-xl border border-gold bg-white flex items-center justify-center overflow-hidden shrink-0 text-[11px] font-bold text-stone-500 text-center p-2">
+              QR शीघ्र
+            </div>
+            <div class="space-y-1 text-xs sm:text-sm flex-1 text-center sm:text-left">
+              <p class="font-extrabold text-maroon">सहयोग / भुगतान विवरण</p>
+              <p id="pay-upi-line" class="text-stone-700">UPI ID: <span class="font-semibold text-maroon">शीघ्र उपलब्ध</span></p>
+              <p id="pay-bank-line" class="text-stone-700">बैंक खाता: <span class="font-semibold text-maroon">शीघ्र उपलब्ध</span></p>
+              <p id="pay-ifsc-line" class="text-stone-700">IFSC: <span class="font-semibold text-maroon">शीघ्र उपलब्ध</span></p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">दानदाता का पूरा नाम *</label>
+            <input type="text" name="donorName" required placeholder="अपना पूरा नाम लिखें" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" name="mobile" required pattern="[0-9]{10}" maxlength="10" placeholder="उदा. 9876543210" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">शहर / जनपद *</label>
+            <input type="text" name="city" required placeholder="उदा. फतेहपुर" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">दान राशि (₹) *</label>
+            <input type="number" name="amount" required min="1" placeholder="उदा. 1100" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">भुगतान माध्यम *</label>
+            <select name="mode" required class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm bg-white focus:border-maroon outline-none">
+              <option value="UPI">UPI</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Cash">Cash</option>
+              <option value="Cheque">Cheque</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">UTR / Transaction ID *</label>
+            <input type="text" name="utr" required placeholder="उदा. 412345678901" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-maroon mb-1">सहयोग का उद्देश्य *</label>
+            <select name="purpose" required class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm bg-white focus:border-maroon outline-none">
+              <option value="सामान्य दान">सामान्य दान</option>
+              <option value="प्रतियोगिता सहयोग">प्रतियोगिता सहयोग</option>
+              <option value="कलाकार प्रोत्साहन">कलाकार प्रोत्साहन</option>
+              <option value="दिव्यांगजन मंच सहयोग">दिव्यांगजन मंच सहयोग</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 pt-2">
+            <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-saffron hover:bg-saffron-dark text-white font-bold text-sm shadow-md transition">दान विवरण जमा करें</button>
+          </div>
+        </form>
+
+        <!-- Form 4: Corrections -->
+        <form id="form-corrections" onsubmit="submitForm(event, 'corrections')" class="apply-form hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">पुरानी संदर्भ / रसीद संख्या (RefID) *</label>
+            <input type="text" name="refId" required placeholder="उदा. SVCT-SAD-2026-001" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">श्रेणी *</label>
+            <select name="targetCategory" required class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm bg-white focus:border-maroon outline-none">
+              <option value="Sadasya">सदस्य</option>
+              <option value="Pratibhagi">प्रतिभागी</option>
+              <option value="Nyasi">न्यासी</option>
+              <option value="Sahyogi">सहयोगी</option>
+              <option value="Donations">दान</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">किस विवरण में सुधार चाहिए? *</label>
+            <input type="text" name="field" required placeholder="उदा. नाम / पिता का नाम / विभाग" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" name="mobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">गलत (पुराना) विवरण</label>
+            <input type="text" name="oldValue" placeholder="वर्तमान में दर्ज विवरण" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-maroon mb-1">सही (नया) विवरण *</label>
+            <input type="text" name="newValue" required placeholder="सुधारा हुआ सही विवरण" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-maroon outline-none" />
+          </div>
+          <div class="sm:col-span-2 pt-2">
+            <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-sm shadow-md transition">सुधार अनुरोध भेजें</button>
+          </div>
+        </form>
+
+        <!-- Submission Receipt Banner -->
+        <div id="submit-receipt" class="hidden rounded-2xl bg-emerald-50 border border-emerald-300 p-5 text-emerald-900 space-y-2">
+          <p class="font-extrabold text-base">आपका आवेदन सफलतापूर्वक दर्ज हो गया है!</p>
+          <p class="text-sm">संदर्भ संख्या: <strong id="receipt-ref" class="text-maroon"></strong></p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button type="button" onclick="quickCheckFromReceipt()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">स्थिति जांचें</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: DONATION TRANSPARENCY LEDGER -->
+    <section id="page-donations" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-gold/50 p-5 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-maroon">दान विवरण (पारदर्शिता पटल)</h2>
+            <p class="text-xs sm:text-sm text-stone-600">यहाँ केवल सत्यापित (Verified) दान प्रदर्शित हैं। गोपनीयता सुरक्षा हेतु मोबाइल नंबर व पूर्ण UTR सार्वजनिक नहीं किए जाते।</p>
+          </div>
+          <div class="bg-saffron-light border border-gold rounded-2xl px-5 py-3 text-center shrink-0">
+            <p class="text-[11px] font-bold text-saffron">कुल सत्यापित सहयोग</p>
+            <p id="ledger-total-sum" class="text-xl sm:text-2xl font-extrabold text-maroon">₹ 0</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="ledger-search" oninput="renderDonationLedger()" placeholder="दानदाता का नाम, शहर, रसीद ID या उद्देश्य खोजें..." class="flex-1 rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none focus:border-maroon" />
+          <select id="ledger-mode-filter" onchange="renderDonationLedger()" class="rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm bg-white outline-none focus:border-maroon">
+            <option value="">सभी माध्यम</option>
+            <option value="UPI">UPI</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Cash">Cash</option>
+            <option value="Cheque">Cheque</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-gold/40">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-maroon text-white">
+              <tr>
+                <th class="px-3 py-3 whitespace-nowrap">तिथि</th>
+                <th class="px-3 py-3 whitespace-nowrap">रसीद ID</th>
+                <th class="px-3 py-3 whitespace-nowrap">दानदाता का नाम</th>
+                <th class="px-3 py-3 whitespace-nowrap">शहर</th>
+                <th class="px-3 py-3 whitespace-nowrap text-right">राशि (₹)</th>
+                <th class="px-3 py-3 whitespace-nowrap">माध्यम</th>
+                <th class="px-3 py-3 whitespace-nowrap">उद्देश्य</th>
+                <th class="px-3 py-3 whitespace-nowrap text-center">स्थिति</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody" class="divide-y divide-stone-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: STATUS LOOKUP & 5 PRINTABLE CERTIFICATES -->
+    <section id="page-status" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-3xl border border-gold/50 p-5 sm:p-8 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-2xl font-extrabold text-maroon">स्थिति व प्रमाण-पत्र</h2>
+          <p class="text-xs sm:text-sm text-stone-600">अपनी <strong>संदर्भ / रसीद संख्या (RefID)</strong> अथवा <strong>10 अंकों के मोबाइल नंबर</strong> से अपना आवेदन और प्रमाण-पत्र खोजें।</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="status-query" placeholder="RefID या 10 अंकों का मोबाइल नंबर दर्ज करें..." class="flex-1 rounded-xl border border-stone-300 px-4 py-3 text-sm outline-none focus:border-maroon" />
+          <button type="button" onclick="searchStatus()" class="px-6 py-3 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold shadow-md transition">खोजें</button>
+        </div>
+        <div id="status-results" class="space-y-4"></div>
+      </div>
+
+      <!-- Printable Certificate Preview Zone -->
+      <div id="cert-preview-wrap" class="hidden space-y-4">
+        <div class="flex items-center justify-between bg-cream-soft border border-gold/50 rounded-2xl px-4 py-3 no-print">
+          <span class="text-sm font-bold text-maroon">प्रमाण-पत्र पूर्वावलोकन</span>
+          <div class="flex gap-2">
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-maroon text-white text-xs font-bold shadow">प्रिंट / PDF सेव करें</button>
+            <button type="button" onclick="document.getElementById('cert-preview-wrap').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-stone-200 text-stone-800 text-xs font-bold">बंद करें</button>
+          </div>
+        </div>
+        <div id="print-zone" class="cert-border rounded-2xl p-6 sm:p-10 max-w-4xl mx-auto text-center space-y-5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-maroon-dark text-amber-50 border-t-4 border-gold mt-auto no-print">
+    <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs sm:text-sm">
+      <div class="flex items-start gap-3">
+        <div id="footer-logo" class="w-12 h-12 rounded-full border-2 border-gold bg-white overflow-hidden shrink-0"></div>
+        <div>
+          <h4 id="ftr-trust-name" class="font-extrabold text-gold-light">संस्कार वेद कला एवं संस्कृति चैरिटेबल ट्रस्ट</h4>
+          <p id="ftr-trust-tagline" class="text-white/80 mt-1">संस्कारों से सजे स्वर, मंच पर निखरती प्रतिभा।</p>
+        </div>
+      </div>
+      <div class="space-y-1">
+        <p class="font-bold text-gold-light">संपर्क</p>
+        <p id="ftr-address" class="text-white/85">ग्राम चक बरारी, पोस्ट बिलंदा, फतेहपुर सदर, जनपद फतेहपुर (उ.प्र.)</p>
+        <p>ईमेल: <span id="ftr-email" class="text-amber-200">Sanskarvedtrust@gmail.com</span></p>
+      </div>
+      <div class="space-y-2 sm:text-right">
+        <p class="font-bold text-gold-light">त्वरित लिंक</p>
+        <div class="flex flex-wrap sm:justify-end gap-3 text-white/85">
+          <button type="button" onclick="navigateTo('trust')" class="hover:text-gold-light">न्यासी मंडल</button>
+          <button type="button" onclick="navigateTo('donations')" class="hover:text-gold-light">दान विवरण</button>
+          <button type="button" onclick="navigateTo('status')" class="hover:text-gold-light">प्रमाण-पत्र</button>
+          <button type="button" onclick="openOfficerModal()" class="hover:text-gold-light">अधिकारी लॉगिन</button>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/15 py-3 text-center text-[11px] text-white/70">
+      &copy; <span id="ftr-year">2026</span> संस्कार वेद कला एवं संस्कृति चैरिटेबल ट्रस्ट — सर्वाधिकार सुरक्षित।
+    </div>
+  </footer>
+
+  <!-- OFFICER LOGIN MODAL (No default PIN hints) -->
+  <div id="officer-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-gold space-y-5 relative">
+      <button type="button" onclick="closeOfficerModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold">&times;</button>
+      <div class="text-center space-y-1">
+        <h3 class="text-xl font-extrabold text-maroon">अधिकारी लॉगिन</h3>
+        <p class="text-xs text-stone-500">मुख्य प्रशासक एवं 12 विभाग अध्यक्ष पोर्टल</p>
+      </div>
+      <form onsubmit="handleOfficerLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-maroon mb-1">यूज़र आईडी</label>
+          <input type="text" id="login-uid" required autocomplete="username" placeholder="अपनी आईडी दर्ज करें" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none focus:border-maroon" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-maroon mb-1">पासवर्ड</label>
+          <input type="password" id="login-pwd" required autocomplete="current-password" placeholder="अपना पासवर्ड दर्ज करें" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm outline-none focus:border-maroon" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-sm shadow-md transition">लॉगिन करें</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN COMMAND CENTER ADMIN PANEL -->
+  <div id="admin-overlay" class="hidden fixed inset-0 z-[60] bg-cream-soft flex flex-col no-print">
+    <!-- Top Bar -->
+    <div class="bg-maroon text-white px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shadow-md shrink-0">
+      <div class="min-w-0">
+        <h2 id="admin-role-title" class="text-sm sm:text-lg font-extrabold truncate">मुख्य प्रशासक कमान केंद्र</h2>
+        <p id="admin-role-sub" class="text-[11px] text-amber-100 truncate">प्रबंध न्यासी एवं कोषाध्यक्ष नियंत्रण कक्ष</p>
+      </div>
+      <button type="button" onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold shrink-0">लॉगआउट</button>
+    </div>
+
+    <!-- Scrollable Workspace -->
+    <div class="flex-1 overflow-y-auto px-4 sm:px-6 py-5 max-w-7xl w-full mx-auto space-y-6 pb-28">
+      <!-- Top KPI Strip -->
+      <div id="admin-kpi-strip" class="grid grid-cols-3 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-gold/50 p-3 sm:p-5 shadow-sm">
+          <p class="text-[11px] sm:text-xs font-bold text-stone-500">कुल आवेदन</p>
+          <p id="kpi-total" class="text-xl sm:text-3xl font-extrabold text-maroon mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-amber-300 p-3 sm:p-5 shadow-sm">
+          <p class="text-[11px] sm:text-xs font-bold text-amber-700">लंबित (Pending)</p>
+          <p id="kpi-pending" class="text-xl sm:text-3xl font-extrabold text-saffron mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-emerald-300 p-3 sm:p-5 shadow-sm">
+          <p class="text-[11px] sm:text-xs font-bold text-emerald-700">सत्यापित दान</p>
+          <p id="kpi-donations" class="text-lg sm:text-3xl font-extrabold text-emerald-700 mt-1">₹ 0</p>
+        </div>
+      </div>
+
+      <!-- Spacious 2x2 Grid Navigation (Main Admin Only) -->
+      <div id="admin-tab-grid" class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="switchAdminTab('brand')" id="adtab-brand" class="adtab-btn p-3.5 rounded-2xl border-2 border-maroon bg-maroon text-white text-xs sm:text-sm font-bold text-left shadow-sm transition">
+          1. ब्रांड, संदेश व संपर्क
+        </button>
+        <button type="button" onclick="switchAdminTab('trustees')" id="adtab-trustees" class="adtab-btn p-3.5 rounded-2xl border-2 border-gold/50 bg-white text-maroon text-xs sm:text-sm font-bold text-left shadow-sm transition">
+          2. न्यासी व सुरक्षा
+        </button>
+        <button type="button" onclick="switchAdminTab('records')" id="adtab-records" class="adtab-btn p-3.5 rounded-2xl border-2 border-gold/50 bg-white text-maroon text-xs sm:text-sm font-bold text-left shadow-sm transition">
+          3. आवेदन, दान व दाता सूची
+        </button>
+        <button type="button" onclick="switchAdminTab('depts')" id="adtab-depts" class="adtab-btn p-3.5 rounded-2xl border-2 border-gold/50 bg-white text-maroon text-xs sm:text-sm font-bold text-left shadow-sm transition">
+          4. 12 विभाग अध्यक्ष ID प्रबंधन
+        </button>
+      </div>
+
+      <!-- ADMIN TAB 1: Brand, Message & Contact -->
+      <div id="adpanel-brand" class="adpanel space-y-5">
+        <div class="bg-white rounded-3xl border border-gold/50 p-5 sm:p-6 shadow-sm space-y-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-maroon">लोगो, ट्रस्ट विवरण व सूचना</h3>
+          <div class="flex flex-col sm:flex-row items-center gap-4 pb-2 border-b border-stone-200">
+            <div id="adm-logo-preview" class="w-20 h-20 rounded-full border-2 border-gold bg-cream-soft overflow-hidden flex items-center justify-center shrink-0"></div>
+            <div class="flex-1 w-full space-y-2">
+              <label class="block text-xs font-bold text-maroon">संस्था का लोगो (फ़ाइल अपलोड या URL)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="file" accept="image/*" onchange="handleImageUpload(event, 'logo')" class="text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-maroon file:text-white file:font-bold" />
+                <input type="url" id="adm-logo-url" placeholder="या लोगो URL पेस्ट करें..." class="flex-1 rounded-xl border border-stone-300 px-3 py-1.5 text-xs" />
+                <button type="button" onclick="applyUrlImage('logo', 'adm-logo-url')" class="px-3 py-1.5 rounded-xl bg-saffron text-white text-xs font-bold">लागू करें</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-maroon mb-1">ट्रस्ट का नाम</label>
+              <input type="text" id="adm-trust-name" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-maroon mb-1">टैगलाइन</label>
+              <input type="text" id="adm-tagline" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-maroon mb-1">पता</label>
+              <input type="text" id="adm-address" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-maroon mb-1">आधिकारिक ईमेल</label>
+              <input type="email" id="adm-email" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-maroon mb-1">लाइव सूचना पट्टी (Notice Ticker)</label>
+              <input type="text" id="adm-notice" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-maroon mb-1">बैकएंड वेब ऐप URL (/exec)</label>
+              <input type="url" id="adm-script-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-maroon mb-1">Google Drive फ़ोल्डर ID</label>
+              <input type="text" id="adm-drive-folder" placeholder="1YOqgkn2w71b8zpK6aH6q_cenmh7RV-A-" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <!-- QR Code & Bank/UPI Details (Optional / Editable later) -->
+        <div class="bg-white rounded-3xl border border-gold/50 p-5 sm:p-6 shadow-sm space-y-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-maroon">दान QR कोड व बैंक विवरण (वैकल्पिक — बाद में भी भर सकते हैं)</h3>
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <div id="adm-qr-preview" class="w-20 h-20 rounded-xl border border-gold bg-cream-soft overflow-hidden flex items-center justify-center shrink-0 text-[11px] text-stone-500">QR</div>
+            <div class="flex-1 w-full space-y-2">
+              <input type="file" accept="image/*" onchange="handleImageUpload(event, 'qr')" class="text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-maroon file:text-white file:font-bold" />
+              <div class="flex gap-2">
+                <input type="url" id="adm-qr-url" placeholder="या QR फ़ोटो URL..." class="flex-1 rounded-xl border border-stone-300 px-3 py-1.5 text-xs" />
+                <button type="button" onclick="applyUrlImage('qr', 'adm-qr-url')" class="px-3 py-1.5 rounded-xl bg-saffron text-white text-xs font-bold">लगाएँ</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-maroon mb-1">UPI ID</label>
+              <input type="text" id="adm-upi-id" placeholder="उदा. sanskarved@upi" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-maroon mb-1">बैंक खाता संख्या</label>
+              <input type="text" id="adm-bank-acc" placeholder="बाद में दर्ज करें" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-maroon mb-1">IFSC कोड</label>
+              <input type="text" id="adm-bank-ifsc" placeholder="उदा. SBIN000XXXX" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Managing Trustee Mission & Photo -->
+        <div class="bg-white rounded-3xl border border-gold/50 p-5 sm:p-6 shadow-sm space-y-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-maroon">प्रबंध न्यासी का उद्देश्य, संदेश एवं फ़ोटो</h3>
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <div id="adm-mt-preview" class="w-20 h-20 rounded-2xl border-2 border-gold bg-cream-soft overflow-hidden flex items-center justify-center shrink-0"></div>
+            <div class="flex-1 w-full space-y-2">
+              <input type="file" accept="image/*" onchange="handleImageUpload(event, 'mt')" class="text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-maroon file:text-white file:font-bold" />
+              <div class="flex gap-2">
+                <input type="url" id="adm-mt-url" placeholder="या प्रबंध न्यासी फ़ोटो URL..." class="flex-1 rounded-xl border border-stone-300 px-3 py-1.5 text-xs" />
+                <button type="button" onclick="applyUrlImage('mt', 'adm-mt-url')" class="px-3 py-1.5 rounded-xl bg-saffron text-white text-xs font-bold">लगाएँ</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-maroon mb-1">नाम</label>
+              <input type="text" id="adm-mt-name" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-maroon mb-1">पद</label>
+              <input type="text" id="adm-mt-role" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-maroon mb-1">संदेश</label>
+              <textarea id="adm-mt-msg" rows="4" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm leading-relaxed"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: Trustees & Security -->
+      <div id="adpanel-trustees" class="adpanel hidden space-y-5">
+        <div class="bg-white rounded-3xl border border-gold/50 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base sm:text-lg font-extrabold text-maroon">न्यासी मंडल प्रबंधन</h3>
+            <button type="button" onclick="addTrustee()" class="px-4 py-2 rounded-xl bg-saffron text-white text-xs font-bold shadow">+ नया न्यासी जोड़ें</button>
+          </div>
+          <div id="adm-trustees-list" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-gold/50 p-5 sm:p-6 shadow-sm space-y-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-maroon">मुख्य एडमिन लॉगिन आईडी व पासवर्ड बदलें</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-maroon mb-1">नई एडमिन आईडी</label>
+              <input type="text" id="adm-new-uid" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-maroon mb-1">नया एडमिन पासवर्ड</label>
+              <input type="password" id="adm-new-pwd" placeholder="नया पासवर्ड (खाली छोड़ने पर पुराना रहेगा)" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 3: Records, Donations & Donor Board -->
+      <div id="adpanel-records" class="adpanel hidden space-y-5">
+        <div class="bg-white rounded-3xl border border-gold/50 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-maroon">आवेदन, दान सत्यापन व परिणाम</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="flex items-center gap-2 bg-cream-soft px-3 py-1.5 rounded-xl border border-gold/40 text-xs font-bold text-maroon cursor-pointer">
+                <input type="checkbox" id="adm-donor-toggle" onchange="toggleDonorBoard()" class="accent-maroon" />
+                होम दाता बोर्ड चालू
+              </label>
+              <button type="button" onclick="exportDonationsCSV()" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-bold">CSV डाउनलोड (दान)</button>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="adm-rec-search" oninput="renderAdminRecords()" placeholder="नाम, RefID, मोबाइल या UTR खोजें..." class="flex-1 rounded-xl border border-stone-300 px-3 py-2 text-xs sm:text-sm" />
+            <select id="adm-rec-filter" onchange="renderAdminRecords()" class="rounded-xl border border-stone-300 px-3 py-2 text-xs sm:text-sm bg-white">
+              <option value="ALL">सभी श्रेणी</option>
+              <option value="Sadasya">Sadasya</option>
+              <option value="Pratibhagi">Pratibhagi</option>
+              <option value="Nyasi">Nyasi</option>
+              <option value="Sahyogi">Sahyogi</option>
+              <option value="Donations">Donations</option>
+              <option value="Corrections">Corrections</option>
+            </select>
+          </div>
+          <div class="overflow-x-auto rounded-2xl border border-gold/40">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-maroon text-white">
+                <tr>
+                  <th class="px-3 py-2.5">RefID</th>
+                  <th class="px-3 py-2.5">श्रेणी</th>
+                  <th class="px-3 py-2.5">नाम / मोबाइल</th>
+                  <th class="px-3 py-2.5">विभाग / विवरण</th>
+                  <th class="px-3 py-2.5">राशि / UTR</th>
+                  <th class="px-3 py-2.5">परिणाम / टिप्पणी</th>
+                  <th class="px-3 py-2.5">स्थिति</th>
+                  <th class="px-3 py-2.5">कार्यवाही</th>
+                </tr>
+              </thead>
+              <tbody id="adm-records-tbody" class="divide-y divide-stone-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 4: 12 Department Heads Management -->
+      <div id="adpanel-depts" class="adpanel hidden space-y-5">
+        <div class="bg-white rounded-3xl border border-gold/50 p-5 sm:p-6 shadow-sm space-y-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-maroon">12 कला विभाग अध्यक्ष — नाम, फ़ोटो व लॉगिन ID प्रबंधन</h3>
+          <div id="adm-depts-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom Action Bar -->
+    <div id="admin-footer-bar" class="fixed bottom-0 inset-x-0 bg-white border-t-2 border-gold px-4 py-3 shadow-lg flex flex-wrap items-center justify-between gap-2 z-10">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="downloadBackup()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold">डेटा बैकअप</button>
+        <label class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold cursor-pointer">
+          रीस्टोर
+          <input type="file" accept="application/json" onchange="restoreBackup(event)" class="hidden" />
+        </label>
+      </div>
+      <button type="button" onclick="saveAllSettings()" class="px-6 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs sm:text-sm font-extrabold shadow-md">
+        सभी सेटिंग्स सेव करें
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // EXACT 12 FINALIZED KALA VIBHAG (Do not alter order or wording)
+    const FINAL_DEPTS = [
+      { id: 1, name: "गायन कला विभाग", desc: "शास्त्रीय व उपशास्त्रीय गायन, सुगम व भक्ति गायन, लोक/जनजातीय गायन, वृंदगान (समूह गान) एवं स्वर-साधना।" },
+      { id: 2, name: "वादन कला विभाग", desc: "तंतु, अवनद्ध, सुषिर एवं अन्य वाद्य (हारमोनियम, तबला, ढोलक, बाँसुरी, सितार, सरोद, वीणा, मृदंगम आदि) तथा एकल व संगत प्रशिक्षण।" },
+      { id: 3, name: "नृत्य कला विभाग", desc: "शास्त्रीय नृत्य, लोक व जनजातीय नृत्य तथा सांस्कृतिक-समूह नृत्य प्रस्तुतियाँ।" },
+      { id: 4, name: "नाट्य कला विभाग", desc: "मंच नाटक, एकांकी, नुक्कड़ नाटक, लोक-नाट्य, कथावाचन व अभिनय प्रशिक्षण।" },
+      { id: 5, name: "चित्रकला विभाग", desc: "स्केचिंग, जल/तेल/ऐक्रेलिक चित्रण, लोक चित्रकला एवं दृश्य अभिव्यक्ति।" },
+      { id: 6, name: "लेखन कला विभाग (गद्य एवं पद्य)", desc: "कविता, गीत, छंद, कहानी, निबंध, नाट्य-पटकथा लेखन एवं लोक-साहित्य का संकलन।" },
+      { id: 7, name: "वाक् एवं वाद-विवाद कला विभाग", desc: "वाद-विवाद, वक्तृत्व/भाषण कला, तात्कालिक भाषण एवं मंच संचालन।" },
+      { id: 8, name: "हास्य एवं व्यंग्य कला विभाग", desc: "स्वच्छ हास्य प्रस्तुति, प्रहसन, हास्य नाटिका एवं हास्य काव्य।" },
+      { id: 9, name: "मिमिक्री एवं ध्वनि-अभिनय विभाग", desc: "मिमिक्री, वॉइस एक्टिंग, ऑडियो स्टोरीटेलिंग, डबिंग एवं वेंट्रिलोक्विज़्म।" },
+      { id: 10, name: "लोक-नाट्य, कठपुतली एवं पारंपरिक कला विभाग", desc: "कठपुतली कला, आल्हा, नौटंकी, रासलीला/रामलीला, स्वांग एवं विलुप्तप्राय लोक परंपराएँ।" },
+      { id: 11, name: "हस्तशिल्प, मूर्तिकला एवं पारंपरिक सज्जा विभाग", desc: "मृदा शिल्प/टेराकोटा, मूर्तिकला, हस्तशिल्प, रंगोली/अल्पना/मांडना एवं रचनात्मक पुनरुपयोग।" },
+      { id: 12, name: "छायांकन एवं डिजिटल कला विभाग", desc: "फ़ोटोग्राफ़ी, लघु फ़िल्म/वृत्तचित्र, सांस्कृतिक दस्तावेज़ीकरण एवं डिजिटल ग्राफ़िक/दृश्य कला।" }
+    ];
+
+    const DEFAULT_LOGO_SVG = `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="#fbf6ee" stroke="#6b1d2f" stroke-width="4"/><circle cx="50" cy="50" r="38" fill="none" stroke="#d4af37" stroke-width="2" stroke-dasharray="3 2"/><text x="50" y="54" text-anchor="middle" font-size="22" font-weight="800" fill="#6b1d2f">ॐ</text><text x="50" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#c85a17">संस्कार वेद</text></svg>`;
+
+    const DEFAULT_STATE = {
+      config: {
+        trustName: "संस्कार वेद कला एवं संस्कृति चैरिटेबल ट्रस्ट",
+        tagline: "संस्कारों से सजे स्वर, मंच पर निखरती प्रतिभा।",
+        address: "ग्राम चक बरारी, पोस्ट बिलंदा, फतेहपुर सदर, जनपद फतेहपुर (उ.प्र.)",
+        email: "Sanskarvedtrust@gmail.com",
+        notice: "12 कला विभागों में ऑनलाइन सदस्यता, प्रतियोगिता पंजीकरण एवं सांस्कृतिक सहयोग प्रारंभ है।",
+        scriptUrl: "",
+        driveFolderId: "1YOqgkn2w71b8zpK6aH6q_cenmh7RV-A-",
+        upiId: "",
+        qrImage: "",
+        bankAccount: "",
+        bankIfsc: "",
+        logo: "",
+        donorBoardOn: true,
+        mtName: "पंकज कुमार",
+        mtRole: "प्रबंध न्यासी एवं कोषाध्यक्ष",
+        mtPhoto: "",
+        mtMessage: "जीवन की वास्तविक सार्थकता केवल अपने स्वार्थ के लिए जीने में नहीं, बल्कि जितना हो सके दूसरों के कल्याण में अपना समय और जीवन समर्पित कर देने में है। संस्कार वेद कला एवं संस्कृति चैरिटेबल ट्रस्ट की स्थापना मैंने इसी निःस्वार्थ सेवाभाव के साथ की है—ताकि समाज में सकारात्मक बदलाव आए, हमारी भारतीय कला व संस्कृति जीवित रहे, और हर छिपी हुई प्रतिभा को एक निष्पक्ष, पारदर्शी व सम्मानजनक मंच मिल सके। यहाँ पद या स्वार्थ से बढ़कर सेवा, संस्कार और ईमानदारी को सर्वोपरि रखा गया है। आइए, हम सब मिलकर इस नेक उद्देश्य में सहभागी बनें।"
+      },
+      adminAuth: { uid: "admin", pwd: "svct2026" },
+      trustees: [
+        { id: "t1", name: "पंकज कुमार", role: "प्रबंध न्यासी एवं कोषाध्यक्ष", bio: "संस्थापक, मुख्य संचालक एवं वित्तीय पारदर्शिता दायित्व।", photo: "" },
+        { id: "t2", name: "अनुपम मिश्रा", role: "सह-न्यासी", bio: "सांस्कृतिक कार्यक्रम संयोजन एवं सामाजिक सहभागिता।", photo: "" }
+      ],
+      deptHeads: FINAL_DEPTS.map((d) => ({
+        deptId: d.id,
+        deptName: d.name,
+        headName: "",
+        uid: "dept" + d.id,
+        pwd: "svct" + d.id,
+        photo: ""
+      })),
+      records: [
+        { refId: "SVCT-SAD-2026-001", category: "Sadasya", name: "आदर्श तिवारी", fatherName: "रमेश तिवारी", mobile: "9876543210", city: "फतेहपुर", department: FINAL_DEPTS[0].name, ageGroup: "युवा / ओपन वर्ग (19+ वर्ष)", status: "Verified", result: "", date: "2026-12-10" },
+        { refId: "SVCT-DON-2026-001", category: "Donations", name: "राजीव शुक्ला", mobile: "9876500001", city: "फतेहपुर", amount: 2100, mode: "UPI", utr: "DEMO-UTR-1001", purpose: "सामान्य दान", status: "Verified", result: "", date: "2026-12-12" }
+      ]
+    };
+
+    const STORE_KEY = "svct_portal_state_v3";
+    let state = loadState();
+    let session = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          config: { ...DEFAULT_STATE.config, ...(parsed.config || {}) },
+          adminAuth: { ...DEFAULT_STATE.adminAuth, ...(parsed.adminAuth || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch (e) {
+        toast("ब्राउज़र मेमोरी भर गई है। कृपया फ़ोटो का आकार छोटा रखें या URL उपयोग करें।", "error");
+      }
+    }
+
+    function toast(msg, type = "ok") {
+      const box = document.getElementById("toast-box");
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-bold shadow-lg border ${
+        type === "error" ? "bg-red-700 text-white border-red-900" : "bg-maroon text-white border-gold"
+      }`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function imgTagOrFallback(src, name, fallbackText) {
+      if (src) {
+        return `<img src="${src}" alt="${escapeHtml(name)}" class="w-full h-full object-cover" onerror="this.style.display='none';this.parentElement.textContent='${escapeHtml(fallbackText)}'" />`;
+      }
+      return `<span class="font-extrabold text-maroon text-lg">${escapeHtml(fallbackText)}</span>`;
+    }
+
+    function logoMarkup() {
+      if (state.config.logo) {
+        return `<img src="${state.config.logo}" alt="Logo" class="w-full h-full object-contain rounded-full" onerror="this.parentElement.innerHTML=DEFAULT_LOGO_SVG" />`;
+      }
+      return DEFAULT_LOGO_SVG;
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function compressImage(file, maxDim, cb) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let w = img.width, h = img.height;
+          if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
+          else if (h >= w && h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          cb(canvas.toDataURL("image/jpeg", 0.72));
+        };
+        img.onerror = () => toast("फ़ोटो लोड नहीं हो सकी।", "error");
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function syncImageToDrive(tag, dataUrl, fileName) {
+      if (!state.config.scriptUrl) return;
+      fetch(state.config.scriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "upload_image",
+          folderId: state.config.driveFolderId || "",
+          tag,
+          fileName: fileName || (tag + ".jpg"),
+          dataUrl
+        })
+      }).catch(() => {});
+    }
+
+    function navigateTo(page) {
+      document.querySelectorAll(".page-section").forEach(s => s.classList.add("hidden"));
+      const target = document.getElementById("page-" + page);
+      if (target) target.classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.getAttribute("data-nav") === page;
+        btn.className = `nav-btn px-3 py-2 rounded-lg text-xs sm:text-sm whitespace-nowrap transition ${
+          active ? "font-bold bg-saffron text-white" : "font-semibold hover:bg-white/10 text-white"
+        }`;
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openApplyWith(type, deptName) {
+      navigateTo("apply");
+      if (type === "Donations") switchApplyTab("donations");
+      else if (type === "Nyasi" || type === "Sahyogi") switchApplyTab("nyasi");
+      else if (type === "Corrections") switchApplyTab("corrections");
+      else switchApplyTab("sadasya");
+      if (deptName) {
+        const sel = document.getElementById("apply-dept-select");
+        if (sel) sel.value = deptName;
+      }
+    }
+
+    function switchApplyTab(tab) {
+      document.querySelectorAll(".apply-form").forEach(f => f.classList.add("hidden"));
+      document.getElementById("form-" + tab)?.classList.remove("hidden");
+      document.getElementById("submit-receipt").classList.add("hidden");
+      document.querySelectorAll(".atab-btn").forEach(b => {
+        const active = b.id === "atab-" + tab;
+        b.className = `atab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition ${
+          active ? "border-maroon bg-maroon text-white" : "border-gold/60 bg-cream-soft text-maroon"
+        }`;
+      });
+    }
+
+    function renderAll() {
+      const c = state.config;
+      document.title = c.trustName + " — आधिकारिक पोर्टल";
+      ["header-logo", "hero-logo", "footer-logo"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = logoMarkup();
+      });
+      document.getElementById("hdr-trust-name").textContent = c.trustName;
+      document.getElementById("hdr-trust-tagline").textContent = c.tagline;
+      document.getElementById("hero-title").textContent = c.trustName;
+      document.getElementById("hero-tagline").textContent = c.tagline;
+      document.getElementById("hero-address").textContent = c.address;
+      document.getElementById("trust-address").textContent = c.address;
+      document.getElementById("trust-email").textContent = c.email;
+      document.getElementById("ftr-trust-name").textContent = c.trustName;
+      document.getElementById("ftr-trust-tagline").textContent = c.tagline;
+      document.getElementById("ftr-address").textContent = c.address;
+      document.getElementById("ftr-email").textContent = c.email;
+
+      // Payment card on donation form
+      const qrBox = document.getElementById("donation-qr-box");
+      if (qrBox) {
+        qrBox.innerHTML = c.qrImage
+          ? `<img src="${c.qrImage}" alt="QR Code" class="w-full h-full object-contain" />`
+          : `QR शीघ्र`;
+      }
+      document.getElementById("pay-upi-line").innerHTML = `UPI ID: <span class="font-semibold text-maroon">${escapeHtml(c.upiId || "शीघ्र उपलब्ध")}</span>`;
+      document.getElementById("pay-bank-line").innerHTML = `बैंक खाता: <span class="font-semibold text-maroon">${escapeHtml(c.bankAccount || "शीघ्र उपलब्ध")}</span>`;
+      document.getElementById("pay-ifsc-line").innerHTML = `IFSC: <span class="font-semibold text-maroon">${escapeHtml(c.bankIfsc || "शीघ्र उपलब्ध")}</span>`;
+
+      const nt = document.getElementById("notice-track");
+      nt.innerHTML = `<span>${escapeHtml(c.notice)}</span><span>•</span><span>${escapeHtml(c.notice)}</span><span>•</span>`;
+
+      const mtInitial = (c.mtName || "प").charAt(0);
+      document.getElementById("home-mt-photo").innerHTML = imgTagOrFallback(c.mtPhoto, c.mtName, mtInitial);
+      document.getElementById("trust-mt-photo").innerHTML = imgTagOrFallback(c.mtPhoto, c.mtName, mtInitial);
+      document.getElementById("home-mt-msg").textContent = c.mtMessage;
+      document.getElementById("trust-mt-msg").textContent = c.mtMessage;
+      document.getElementById("home-mt-name").textContent = c.mtName;
+      document.getElementById("trust-mt-name").textContent = c.mtName;
+      document.getElementById("home-mt-role").textContent = c.mtRole;
+      document.getElementById("trust-mt-role").textContent = c.mtRole;
+
+      document.getElementById("home-depts-grid").innerHTML = FINAL_DEPTS.map(d => `
+        <button type="button" onclick="openApplyWith('Sadasya', '${escapeHtml(d.name)}')" class="text-left bg-white hover:bg-cream-soft rounded-2xl border border-gold/50 hover:border-maroon p-5 shadow-sm transition group flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="w-7 h-7 rounded-full bg-maroon text-white text-xs font-extrabold flex items-center justify-center shrink-0">${d.id}</span>
+              <span class="text-[11px] font-bold text-saffron opacity-80 group-hover:opacity-100">आवेदन करें &rarr;</span>
+            </div>
+            <h4 class="text-sm sm:text-base font-extrabold text-maroon">${escapeHtml(d.name)}</h4>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${escapeHtml(d.desc)}</p>
+          </div>
+        </button>
+      `).join("");
+
+      const opts = FINAL_DEPTS.map(d => `<option value="${escapeHtml(d.name)}">${d.id}. ${escapeHtml(d.name)}</option>`).join("");
+      document.getElementById("apply-dept-select").innerHTML = opts;
+      document.getElementById("apply-dept-sahyogi").innerHTML = `<option value="">-- विभाग चुनें (वैकल्पिक) --</option>` + opts;
+
+      document.getElementById("trustees-grid").innerHTML = state.trustees.map(t => `
+        <div class="bg-white rounded-3xl border border-gold/50 p-5 shadow-sm flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl border-2 border-gold bg-cream-soft overflow-hidden flex items-center justify-center shrink-0">
+            ${imgTagOrFallback(t.photo, t.name, (t.name || "न").charAt(0))}
+          </div>
+          <div class="min-w-0">
+            <h4 class="text-base font-extrabold text-maroon truncate">${escapeHtml(t.name)}</h4>
+            <p class="text-xs font-bold text-saffron">${escapeHtml(t.role)}</p>
+            <p class="text-xs text-stone-600 mt-1 line-clamp-2">${escapeHtml(t.bio || "")}</p>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("dept-heads-showcase").innerHTML = state.deptHeads.map(dh => `
+        <div class="bg-white rounded-2xl border border-gold/40 p-4 shadow-sm flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl border border-gold bg-cream-soft overflow-hidden flex items-center justify-center shrink-0">
+            ${imgTagOrFallback(dh.photo, dh.headName || dh.deptName, dh.deptId)}
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-saffron truncate">${dh.deptId}. ${escapeHtml(dh.deptName)}</p>
+            <p class="text-sm font-extrabold text-maroon truncate">${escapeHtml(dh.headName || "पद नामित किया जाना है")}</p>
+          </div>
+        </div>
+      `).join("");
+
+      renderDonorBoard();
+      renderDonationLedger();
+    }
+
+    function renderDonorBoard() {
+      const sec = document.getElementById("donor-board-section");
+      const verified = state.records.filter(r => r.category === "Donations" && String(r.status).toLowerCase() === "verified");
+      if (!state.config.donorBoardOn || verified.length === 0) {
+        sec.classList.add("hidden");
+        return;
+      }
+      sec.classList.remove("hidden");
+      const cards = verified.map(d => `
+        <div class="inline-flex items-center gap-2.5 bg-cream-soft border border-gold/60 rounded-xl px-4 py-2 shrink-0">
+          <span class="text-xs font-extrabold text-maroon">${escapeHtml(d.name)}</span>
+          <span class="text-[11px] text-stone-500">(${escapeHtml(d.city || "")})</span>
+          <span class="text-xs font-extrabold text-saffron">₹ ${Number(d.amount || 0).toLocaleString("en-IN")}</span>
+        </div>
+      `).join("");
+      document.getElementById("donor-marquee-track").innerHTML = cards + cards;
+    }
+
+    function renderDonationLedger() {
+      const q = (document.getElementById("ledger-search").value || "").toLowerCase().trim();
+      const modeF = document.getElementById("ledger-mode-filter").value;
+      const verified = state.records.filter(r => r.category === "Donations" && String(r.status).toLowerCase() === "verified");
+      const totalSum = verified.reduce((s, r) => s + Number(r.amount || 0), 0);
+      document.getElementById("ledger-total-sum").textContent = "₹ " + totalSum.toLocaleString("en-IN");
+
+      const filtered = verified.filter(r => {
+        if (modeF && r.mode !== modeF) return false;
+        if (!q) return true;
+        return `${r.name} ${r.city} ${r.refId} ${r.purpose}`.toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById("ledger-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-6 text-center text-stone-500">कोई सत्यापित दान प्रविष्टि नहीं मिली।</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(r => `
+        <tr class="hover:bg-cream-soft/60">
+          <td class="px-3 py-2.5 whitespace-nowrap">${escapeHtml(r.date || "")}</td>
+          <td class="px-3 py-2.5 font-bold text-maroon whitespace-nowrap">${escapeHtml(r.refId)}</td>
+          <td class="px-3 py-2.5 font-semibold whitespace-nowrap">${escapeHtml(r.name)}</td>
+          <td class="px-3 py-2.5 whitespace-nowrap">${escapeHtml(r.city || "")}</td>
+          <td class="px-3 py-2.5 font-extrabold text-saffron text-right whitespace-nowrap">₹ ${Number(r.amount || 0).toLocaleString("en-IN")}</td>
+          <td class="px-3 py-2.5 whitespace-nowrap">${escapeHtml(r.mode || "")}</td>
+          <td class="px-3 py-2.5 whitespace-nowrap">${escapeHtml(r.purpose || "")}</td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Verified</span></td>
+        </tr>
+      `).join("");
+    }
+
+    async function submitForm(e, formType) {
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries());
+      const btn = form.querySelector('button[type="submit"]');
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "सहेजा जा रहा है...";
+
+      try {
+        const category =
+          formType === "donations" ? "Donations" :
+          formType === "corrections" ? "Corrections" :
+          data.subType || "Sadasya";
+
+        if (category === "Donations") {
+          const utr = String(data.utr || "").trim().toLowerCase();
+          const dup = state.records.some(r => r.category === "Donations" && String(r.utr || "").trim().toLowerCase() === utr);
+          if (dup) {
+            toast("यह UTR / Transaction ID पहले से दर्ज है।", "error");
+            return;
+          }
+        }
+
+        const prefixMap = { Sadasya: "SAD", Pratibhagi: "PRA", Nyasi: "NYA", Sahyogi: "SAH", Donations: "DON", Corrections: "COR" };
+        const refId = `SVCT-${prefixMap[category] || "GEN"}-2026-${Math.floor(100 + Math.random() * 900)}`;
+        const today = new Date().toISOString().slice(0, 10);
+
+        const rec = {
+          refId,
+          category,
+          name: data.donorName || data.name || data.refId || "",
+          fatherName: data.fatherName || "",
+          mobile: data.mobile || "",
+          email: data.email || "",
+          city: data.city || "",
+          department: data.department || "",
+          ageGroup: data.ageGroup || "",
+          role: data.role || "",
+          experience: data.experience || "",
+          amount: category === "Donations" ? Number(data.amount || 0) : 0,
+          mode: data.mode || "",
+          utr: data.utr || "",
+          purpose: data.purpose || "",
+          status: "Pending",
+          result: "",
+          date: today
+        };
+
+        state.records.unshift(rec);
+        persist();
+
+        if (state.config.scriptUrl) {
+          fetch(state.config.scriptUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "create",
+              recordId: refId,
+              receiptId: refId,
+              type: category,
+              category,
+              driveFolderId: state.config.driveFolderId || "",
+              ...data,
+              date: today
+            })
+          }).catch(() => {});
+        }
+
+        form.reset();
+        document.getElementById("receipt-ref").textContent = refId;
+        document.getElementById("submit-receipt").classList.remove("hidden");
+        renderAll();
+        toast("आवेदन सफलतापूर्वक दर्ज हुआ!");
+      } catch (err) {
+        toast("आवेदन जमा करने में समस्या आई।", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+
+    function quickCheckFromReceipt() {
+      const ref = document.getElementById("receipt-ref").textContent.trim();
+      navigateTo("status");
+      document.getElementById("status-query").value = ref;
+      searchStatus();
+    }
+
+    async function searchStatus() {
+      const q = (document.getElementById("status-query").value || "").trim().toLowerCase();
+      const box = document.getElementById("status-results");
+      if (!q) {
+        toast("कृपया RefID या 10 अंकों का मोबाइल नंबर दर्ज करें।", "error");
+        return;
+      }
+
+      if (state.config.scriptUrl) {
+        try {
+          const resp = await fetch(`${state.config.scriptUrl}?q=${encodeURIComponent(q)}`);
+          const json = await resp.json();
+          if (json && json.ok && Array.isArray(json.data) && json.data.length) {
+            json.data.forEach(item => {
+              const id = item.RecordID || item.ReceiptID || item.RefID;
+              if (!id) return;
+              const existing = state.records.find(r => r.refId === id);
+              if (existing) {
+                existing.status = item.Status || existing.status;
+                existing.result = item.Result || existing.result;
+              } else {
+                state.records.unshift({
+                  refId: id,
+                  category: item.tab || "Sadasya",
+                  name: item.Name || item.DonorName || "",
+                  mobile: item.Mobile || q,
+                  department: item.Department || "",
+                  role: item.Role || "",
+                  amount: item.Amount || 0,
+                  mode: item.Mode || "",
+                  purpose: item.Purpose || "",
+                  status: item.Status || "Pending",
+                  result: item.Result || "",
+                  date: String(item.Timestamp || "").slice(0, 10)
+                });
+              }
+            });
+            persist();
+          }
+        } catch (e) {}
+      }
+
+      const matches = state.records.filter(r =>
+        String(r.refId || "").toLowerCase() === q || String(r.mobile || "").toLowerCase() === q
+      );
+
+      if (!matches.length) {
+        box.innerHTML = `<div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900">इस विवरण से संबंधित कोई रिकॉर्ड नहीं मिला।</div>`;
+        return;
+      }
+
+      box.innerHTML = matches.map(r => {
+        const isVer = String(r.status).toLowerCase() === "verified";
+        return `
+          <div class="rounded-2xl border border-gold/50 bg-cream-soft p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 text-xs sm:text-sm">
+              <p class="font-extrabold text-maroon">${escapeHtml(r.name)} <span class="text-saffron font-bold">(${escapeHtml(r.refId)})</span></p>
+              <p class="text-stone-600">${escapeHtml(r.category)} ${r.department ? "• " + escapeHtml(r.department) : ""} ${r.amount ? "• ₹ " + Number(r.amount).toLocaleString("en-IN") : ""}</p>
+              ${r.result ? `<p class="font-bold text-emerald-700">परिणाम / टिप्पणी: ${escapeHtml(r.result)}</p>` : ""}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${isVer ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">${escapeHtml(r.status)}</span>
+              ${isVer ? `<button type="button" onclick="openCertificate('${escapeHtml(r.refId)}')" class="px-4 py-1.5 rounded-xl bg-maroon text-white text-xs font-bold shadow">प्रमाण-पत्र देखें</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openCertificate(refId) {
+      const r = state.records.find(x => x.refId === refId);
+      if (!r) return;
+      const c = state.config;
+      let title = "सदस्यता प्रमाण-पत्र";
+      let body = `यह प्रमाणित किया जाता है कि <strong>${escapeHtml(r.name)}</strong> को <strong>${escapeHtml(c.trustName)}</strong> में <strong>${escapeHtml(r.department || "कला विभाग")}</strong> के सम्मानित सदस्य के रूप में पंजीकृत किया गया है।`;
+
+      if (r.category === "Pratibhagi" && r.result) {
+        title = "योग्यता / विजेता प्रमाण-पत्र";
+        body = `यह प्रमाणित किया जाता है कि <strong>${escapeHtml(r.name)}</strong> ने <strong>${escapeHtml(r.department || "कला")}</strong> अंतर्गत उत्कृष्ट प्रदर्शन करते हुए <strong>${escapeHtml(r.result)}</strong> स्थान / सम्मान प्राप्त किया है।`;
+      } else if (r.category === "Pratibhagi") {
+        title = "सहभागिता प्रमाण-पत्र";
+        body = `यह प्रमाणित किया जाता है कि <strong>${escapeHtml(r.name)}</strong> ने <strong>${escapeHtml(r.department || "कला")}</strong> विभाग की प्रतियोगिता में उत्साहपूर्वक सहभागिता की।`;
+      } else if (r.category === "Nyasi" || r.category === "Sahyogi") {
+        title = "न्यासी / पदाधिकारी प्रमाण-पत्र";
+        body = `यह प्रमाणित किया जाता है कि <strong>${escapeHtml(r.name)}</strong> ट्रस्ट में <strong>${escapeHtml(r.role || r.category)}</strong> के रूप में समाज एवं संस्कृति सेवा हेतु समर्पित हैं।`;
+      } else if (r.category === "Donations") {
+        title = "दान / सहयोग सम्मान प्रमाण-पत्र";
+        body = `यह सम्मान प्रमाण-पत्र <strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.city || "")}) द्वारा संस्था के सांस्कृतिक एवं धर्मार्थ कार्यों हेतु प्रदत्त <strong>₹ ${Number(r.amount || 0).toLocaleString("en-IN")}/-</strong> के अमूल्य सहयोग के लिए कृतज्ञतापूर्वक प्रदान किया जाता है।`;
+      }
+
+      document.getElementById("print-zone").innerHTML = `
+        <div class="flex justify-center">
+          <div class="w-20 h-20 rounded-full border-2 border-gold bg-white overflow-hidden">${logoMarkup()}</div>
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-maroon">${escapeHtml(c.trustName)}</h2>
+        <p class="text-xs sm:text-sm font-semibold text-saffron">${escapeHtml(c.tagline)}</p>
+        <p class="text-[11px] text-stone-600">${escapeHtml(c.address)} | ईमेल: ${escapeHtml(c.email)}</p>
+        <div class="inline-block px-6 py-2 rounded-full bg-maroon text-gold-light text-base sm:text-lg font-extrabold tracking-wide my-2">${title}</div>
+        <p class="text-sm sm:text-lg text-stone-800 leading-loose max-w-2xl mx-auto py-4">${body}</p>
+        <p class="text-xs text-stone-600">संदर्भ / प्रमाण-पत्र संख्या: <strong>${escapeHtml(r.refId)}</strong> &nbsp;|&nbsp; तिथि: <strong>${escapeHtml(r.date || "")}</strong></p>
+        <div class="grid grid-cols-3 gap-4 pt-12 items-end text-xs sm:text-sm">
+          <div>
+            <p class="border-t border-stone-500 pt-1.5 font-bold text-maroon">सह-न्यासी / विभाग अध्यक्ष</p>
+          </div>
+          <div>
+            <p class="underline underline-offset-4 font-bold text-stone-700 pb-1">संस्था की मुहर</p>
+          </div>
+          <div>
+            <p class="border-t border-stone-500 pt-1.5 font-bold text-maroon">${escapeHtml(c.mtName)}</p>
+            <p class="text-[11px] text-saffron">${escapeHtml(c.mtRole)}</p>
+          </div>
+        </div>
+      `;
+      document.getElementById("cert-preview-wrap").classList.remove("hidden");
+      document.getElementById("cert-preview-wrap").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openOfficerModal() {
+      document.getElementById("officer-modal").classList.remove("hidden");
+    }
+    function closeOfficerModal() {
+      document.getElementById("officer-modal").classList.add("hidden");
+    }
+
+    function handleOfficerLogin(e) {
+      e.preventDefault();
+      const uid = document.getElementById("login-uid").value.trim();
+      const pwd = document.getElementById("login-pwd").value.trim();
+
+      if (uid === state.adminAuth.uid && pwd === state.adminAuth.pwd) {
+        session = { role: "ADMIN" };
+        openAdminDashboard();
+        return;
+      }
+      const dh = state.deptHeads.find(d => d.uid === uid && d.pwd === pwd);
+      if (dh) {
+        session = { role: "DEPT", deptId: dh.deptId, deptName: dh.deptName };
+        openAdminDashboard();
+        return;
+      }
+      toast("गलत यूज़र आईडी या पासवर्ड।", "error");
+    }
+
+    function openAdminDashboard() {
+      closeOfficerModal();
+      document.getElementById("login-uid").value = "";
+      document.getElementById("login-pwd").value = "";
+      document.getElementById("admin-overlay").classList.remove("hidden");
+
+      const isAdmin = session.role === "ADMIN";
+      document.getElementById("admin-tab-grid").classList.toggle("hidden", !isAdmin);
+      document.getElementById("admin-footer-bar").classList.toggle("hidden", !isAdmin);
+      document.getElementById("admin-kpi-strip").classList.toggle("hidden", !isAdmin);
+
+      if (isAdmin) {
+        document.getElementById("admin-role-title").textContent = "मुख्य प्रशासक कमान केंद्र";
+        document.getElementById("admin-role-sub").textContent = state.config.mtName + " — " + state.config.mtRole;
+        populateAdminInputs();
+        switchAdminTab("brand");
+      } else {
+        document.getElementById("admin-role-title").textContent = session.deptName;
+        document.getElementById("admin-role-sub").textContent = "विभाग अध्यक्ष पैनल (केवल अपने विभाग के रिकॉर्ड)";
+        document.querySelectorAll(".adpanel").forEach(p => p.classList.add("hidden"));
+        document.getElementById("adpanel-records").classList.remove("hidden");
+        renderAdminRecords();
+      }
+    }
+
+    function logoutAdmin() {
+      session = null;
+      document.getElementById("admin-overlay").classList.add("hidden");
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll(".adpanel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("adpanel-" + tab)?.classList.remove("hidden");
+      document.querySelectorAll(".adtab-btn").forEach(b => {
+        const active = b.id === "adtab-" + tab;
+        b.className = `adtab-btn p-3.5 rounded-2xl border-2 text-xs sm:text-sm font-bold text-left shadow-sm transition ${
+          active ? "border-maroon bg-maroon text-white" : "border-gold/50 bg-white text-maroon"
+        }`;
+      });
+      if (tab === "records") renderAdminRecords();
+      if (tab === "trustees") renderAdminTrustees();
+      if (tab === "depts") renderAdminDepts();
+    }
+
+    function populateAdminInputs() {
+      const c = state.config;
+      document.getElementById("adm-logo-preview").innerHTML = logoMarkup();
+      document.getElementById("adm-qr-preview").innerHTML = c.qrImage
+        ? `<img src="${c.qrImage}" alt="QR" class="w-full h-full object-contain" />`
+        : `QR`;
+      document.getElementById("adm-mt-preview").innerHTML = imgTagOrFallback(c.mtPhoto, c.mtName, (c.mtName || "प").charAt(0));
+      document.getElementById("adm-trust-name").value = c.trustName;
+      document.getElementById("adm-tagline").value = c.tagline;
+      document.getElementById("adm-address").value = c.address;
+      document.getElementById("adm-email").value = c.email;
+      document.getElementById("adm-notice").value = c.notice;
+      document.getElementById("adm-script-url").value = c.scriptUrl || "";
+      document.getElementById("adm-drive-folder").value = c.driveFolderId || "";
+      document.getElementById("adm-upi-id").value = c.upiId || "";
+      document.getElementById("adm-bank-acc").value = c.bankAccount || "";
+      document.getElementById("adm-bank-ifsc").value = c.bankIfsc || "";
+      document.getElementById("adm-mt-name").value = c.mtName;
+      document.getElementById("adm-mt-role").value = c.mtRole;
+      document.getElementById("adm-mt-msg").value = c.mtMessage;
+      document.getElementById("adm-donor-toggle").checked = !!c.donorBoardOn;
+      document.getElementById("adm-new-uid").value = state.adminAuth.uid;
+      updateKPIs();
+    }
+
+    function updateKPIs() {
+      const total = state.records.length;
+      const pending = state.records.filter(r => String(r.status).toLowerCase() === "pending").length;
+      const sum = state.records.filter(r => r.category === "Donations" && String(r.status).toLowerCase() === "verified")
+        .reduce((s, r) => s + Number(r.amount || 0), 0);
+      document.getElementById("kpi-total").textContent = total;
+      document.getElementById("kpi-pending").textContent = pending;
+      document.getElementById("kpi-donations").textContent = "₹ " + sum.toLocaleString("en-IN");
+    }
+
+    function handleImageUpload(e, target, idx) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      compressImage(file, 320, dataUrl => {
+        if (target === "logo") {
+          state.config.logo = dataUrl;
+          document.getElementById("adm-logo-preview").innerHTML = logoMarkup();
+          syncImageToDrive("logo", dataUrl, file.name);
+        } else if (target === "qr") {
+          state.config.qrImage = dataUrl;
+          document.getElementById("adm-qr-preview").innerHTML = `<img src="${dataUrl}" alt="QR" class="w-full h-full object-contain" />`;
+          syncImageToDrive("qr", dataUrl, file.name);
+        } else if (target === "mt") {
+          state.config.mtPhoto = dataUrl;
+          document.getElementById("adm-mt-preview").innerHTML = imgTagOrFallback(dataUrl, state.config.mtName, "प");
+          syncImageToDrive("managing_trustee", dataUrl, file.name);
+        } else if (target === "trustee") {
+          state.trustees[idx].photo = dataUrl;
+          renderAdminTrustees();
+          syncImageToDrive("trustee_" + (idx + 1), dataUrl, file.name);
+        } else if (target === "dept") {
+          state.deptHeads[idx].photo = dataUrl;
+          renderAdminDepts();
+          syncImageToDrive("dept_" + (idx + 1), dataUrl, file.name);
+        }
+        persist();
+        renderAll();
+        toast("फ़ोटो सफलतापूर्वक अपलोड हो गई!");
+      });
+    }
+
+    function applyUrlImage(target, inputId, idx) {
+      const url = (document.getElementById(inputId).value || "").trim();
+      if (!url) return;
+      if (target === "logo") {
+        state.config.logo = url;
+        document.getElementById("adm-logo-preview").innerHTML = logoMarkup();
+      } else if (target === "qr") {
+        state.config.qrImage = url;
+        document.getElementById("adm-qr-preview").innerHTML = `<img src="${url}" alt="QR" class="w-full h-full object-contain" />`;
+      } else if (target === "mt") {
+        state.config.mtPhoto = url;
+        document.getElementById("adm-mt-preview").innerHTML = imgTagOrFallback(url, state.config.mtName, "प");
+      } else if (target === "trustee") {
+        state.trustees[idx].photo = url;
+        renderAdminTrustees();
+      } else if (target === "dept") {
+        state.deptHeads[idx].photo = url;
+        renderAdminDepts();
+      }
+      persist();
+      renderAll();
+      toast("फ़ोटो URL लागू हो गया!");
+    }
+
+    function renderAdminTrustees() {
+      document.getElementById("adm-trustees-list").innerHTML = state.trustees.map((t, i) => `
+        <div class="rounded-2xl border border-gold/50 bg-cream-soft p-4 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-xl border border-gold bg-white overflow-hidden flex items-center justify-center shrink-0">
+              ${imgTagOrFallback(t.photo, t.name, (t.name || "न").charAt(0))}
+            </div>
+            <div class="flex-1 flex flex-wrap gap-2">
+              <input type="file" accept="image/*" onchange="handleImageUpload(event, 'trustee', ${i})" class="text-[11px]" />
+              <div class="flex gap-1.5 flex-1 min-w-[180px]">
+                <input type="url" id="turl-${i}" placeholder="या फ़ोटो URL..." class="flex-1 rounded-lg border px-2 py-1 text-xs bg-white" />
+                <button type="button" onclick="applyUrlImage('trustee', 'turl-${i}', ${i})" class="px-2.5 py-1 rounded-lg bg-saffron text-white text-xs font-bold">लगाएँ</button>
+              </div>
+            </div>
+            <button type="button" onclick="deleteTrustee(${i})" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold">हटाएँ</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" value="${escapeHtml(t.name)}" onchange="state.trustees[${i}].name=this.value" placeholder="नाम" class="rounded-lg border px-3 py-1.5 text-xs bg-white" />
+            <input type="text" value="${escapeHtml(t.role)}" onchange="state.trustees[${i}].role=this.value" placeholder="पद" class="rounded-lg border px-3 py-1.5 text-xs bg-white" />
+            <input type="text" value="${escapeHtml(t.bio || "")}" onchange="state.trustees[${i}].bio=this.value" placeholder="संक्षिप्त परिचय" class="rounded-lg border px-3 py-1.5 text-xs bg-white" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addTrustee() {
+      state.trustees.push({ id: "t" + Date.now(), name: "नया न्यासी", role: "न्यासी", bio: "", photo: "" });
+      renderAdminTrustees();
+    }
+
+    function deleteTrustee(i) {
+      state.trustees.splice(i, 1);
+      renderAdminTrustees();
+    }
+
+    function renderAdminDepts() {
+      document.getElementById("adm-depts-list").innerHTML = state.deptHeads.map((dh, i) => `
+        <div class="rounded-2xl border border-gold/50 bg-cream-soft p-4 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl border border-gold bg-white overflow-hidden flex items-center justify-center shrink-0">
+              ${imgTagOrFallback(dh.photo, dh.headName || dh.deptName, dh.deptId)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-extrabold text-maroon truncate">${dh.deptId}. ${escapeHtml(dh.deptName)}</p>
+              <input type="file" accept="image/*" onchange="handleImageUpload(event, 'dept', ${i})" class="text-[11px] mt-1" />
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <input type="url" id="durl-${i}" placeholder="या फ़ोटो URL..." class="flex-1 rounded-lg border px-2 py-1 text-xs bg-white" />
+            <button type="button" onclick="applyUrlImage('dept', 'durl-${i}', ${i})" class="px-2.5 py-1 rounded-lg bg-saffron text-white text-xs font-bold">लगाएँ</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" value="${escapeHtml(dh.headName || "")}" onchange="state.deptHeads[${i}].headName=this.value" placeholder="अध्यक्ष नाम" class="rounded-lg border px-2.5 py-1.5 text-xs bg-white" />
+            <input type="text" value="${escapeHtml(dh.uid || "")}" onchange="state.deptHeads[${i}].uid=this.value" placeholder="लॉगिन ID" class="rounded-lg border px-2.5 py-1.5 text-xs bg-white" />
+            <input type="text" value="${escapeHtml(dh.pwd || "")}" onchange="state.deptHeads[${i}].pwd=this.value" placeholder="पासवर्ड" class="rounded-lg border px-2.5 py-1.5 text-xs bg-white" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminRecords() {
+      const q = (document.getElementById("adm-rec-search").value || "").toLowerCase().trim();
+      const catF = document.getElementById("adm-rec-filter").value;
+      const list = state.records.filter(r => {
+        if (session && session.role === "DEPT" && r.department !== session.deptName) return false;
+        if (catF !== "ALL" && r.category !== catF) return false;
+        if (!q) return true;
+        return `${r.refId} ${r.name} ${r.mobile} ${r.utr} ${r.department}`.toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById("adm-records-tbody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-6 text-center text-stone-500">कोई रिकॉर्ड नहीं मिला।</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(r => `
+        <tr>
+          <td class="px-3 py-2.5 font-bold text-maroon whitespace-nowrap">${escapeHtml(r.refId)}</td>
+          <td class="px-3 py-2.5 whitespace-nowrap">${escapeHtml(r.category)}</td>
+          <td class="px-3 py-2.5 whitespace-nowrap"><strong>${escapeHtml(r.name)}</strong><br/><span class="text-stone-500">${escapeHtml(r.mobile || "")}</span></td>
+          <td class="px-3 py-2.5">${escapeHtml(r.department || r.role || r.purpose || "")}</td>
+          <td class="px-3 py-2.5 whitespace-nowrap">${r.amount ? "₹ " + Number(r.amount).toLocaleString("en-IN") : "-"}<br/><span class="text-[10px] text-stone-500">${escapeHtml(r.utr || "")}</span></td>
+          <td class="px-3 py-2.5"><input type="text" value="${escapeHtml(r.result || "")}" onchange="setRecordResult('${escapeHtml(r.refId)}', this.value)" placeholder="उदा. प्रथम स्थान" class="rounded border px-2 py-1 text-xs w-28" /></td>
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${r.status === "Verified" ? "bg-emerald-100 text-emerald-800" : r.status === "Rejected" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800"}">${escapeHtml(r.status)}</span>
+          </td>
+          <td class="px-3 py-2.5 whitespace-nowrap space-x-1">
+            <button type="button" onclick="updateStatus('${escapeHtml(r.refId)}', 'Verified')" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-bold">Verify</button>
+            <button type="button" onclick="updateStatus('${escapeHtml(r.refId)}', 'Rejected')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 font-bold">Reject</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function setRecordResult(refId, result) {
+      const r = state.records.find(x => x.refId === refId);
+      if (!r) return;
+      r.result = result.trim();
+      persist();
+      if (state.config.scriptUrl) {
+        fetch(state.config.scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "update_status", refId, receiptId: refId, category: r.category, status: r.status, result: r.result, driveFolderId: state.config.driveFolderId || "" })
+        }).catch(() => {});
+      }
+    }
+
+    function updateStatus(refId, status) {
+      const r = state.records.find(x => x.refId === refId);
+      if (!r) return;
+      r.status = status;
+      persist();
+      if (state.config.scriptUrl) {
+        fetch(state.config.scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "update_status", refId, receiptId: refId, category: r.category, status, result: r.result || "", driveFolderId: state.config.driveFolderId || "", verifiedBy: state.config.mtName })
+        }).catch(() => {});
+      }
+      renderAdminRecords();
+      updateKPIs();
+      renderAll();
+      toast(`${refId} की स्थिति '${status}' कर दी गई।`);
+    }
+
+    function toggleDonorBoard() {
+      state.config.donorBoardOn = document.getElementById("adm-donor-toggle").checked;
+      persist();
+      renderDonorBoard();
+    }
+
+    function saveAllSettings() {
+      state.config.trustName = document.getElementById("adm-trust-name").value.trim() || DEFAULT_STATE.config.trustName;
+      state.config.tagline = document.getElementById("adm-tagline").value.trim() || DEFAULT_STATE.config.tagline;
+      state.config.address = document.getElementById("adm-address").value.trim() || DEFAULT_STATE.config.address;
+      state.config.email = document.getElementById("adm-email").value.trim() || DEFAULT_STATE.config.email;
+      state.config.notice = document.getElementById("adm-notice").value.trim();
+      state.config.scriptUrl = document.getElementById("adm-script-url").value.trim();
+      state.config.driveFolderId = document.getElementById("adm-drive-folder").value.trim() || DEFAULT_STATE.config.driveFolderId;
+      state.config.upiId = document.getElementById("adm-upi-id").value.trim();
+      state.config.bankAccount = document.getElementById("adm-bank-acc").value.trim();
+      state.config.bankIfsc = document.getElementById("adm-bank-ifsc").value.trim();
+      state.config.mtName = document.getElementById("adm-mt-name").value.trim() || "पंकज कुमार";
+      state.config.mtRole = document.getElementById("adm-mt-role").value.trim() || "प्रबंध न्यासी एवं कोषाध्यक्ष";
+      state.config.mtMessage = document.getElementById("adm-mt-msg").value.trim();
+      const nUid = document.getElementById("adm-new-uid").value.trim();
+      const nPwd = document.getElementById("adm-new-pwd").value.trim();
+      if (nUid) state.adminAuth.uid = nUid;
+      if (nPwd) state.adminAuth.pwd = nPwd;
+      document.getElementById("adm-new-pwd").value = "";
+      persist();
+      renderAll();
+      toast("सभी सेटिंग्स सफलतापूर्वक सेव हो गईं!");
+    }
+
+    function exportDonationsCSV() {
+      const rows = [["Date", "ReceiptID", "DonorName", "City", "Amount", "Mode", "Purpose", "Status"]];
+      state.records.filter(r => r.category === "Donations").forEach(r => {
+        rows.push([r.date, r.refId, `"${(r.name || "").replace(/"/g, '""')}"`, `"${(r.city || "").replace(/"/g, '""')}"`, r.amount, r.mode, `"${(r.purpose || "").replace(/"/g, '""')}"`, r.status]);
+      });
+      const blob = new Blob([rows.map(e => e.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sanskar-ved-donations.csv";
+      a.click();
+    }
+
+    function downloadBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sanskar-ved-backup.json";
+      a.click();
+    }
+
+    function restoreBackup(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...data };
+          persist();
+          renderAll();
+          populateAdminInputs();
+          toast("बैकअप सफलतापूर्वक रीस्टोर हो गया!");
+        } catch (err) {
+          toast("अमान्य बैकअप फ़ाइल।", "error");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("ftr-year").textContent = new Date().getFullYear();
+      renderAll();
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
