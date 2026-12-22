@@ -1,5 +1,5 @@
-const CACHE_NAME = 'sanskar-ved-v1';
-const ASSETS_TO_CACHE = [
+const CACHE_NAME = 'svct-portal-v2.3';
+const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.json'
@@ -7,48 +7,47 @@ const ASSETS_TO_CACHE = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)).catch(() => {})
   );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
+    caches.keys().then((keys) =>
+      Promise.all(
         keys
           .filter((key) => key !== CACHE_NAME)
           .map((key) => caches.delete(key))
-      );
-    })
+      )
+    )
   );
   self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const req = event.request;
+  if (req.method !== 'GET') return;
 
-  // Google Apps Script और बाहरी API रिक्वेस्ट को हमेशा नेटवर्क से लाएँ
-  if (
-    event.request.url.includes('script.google.com') ||
-    event.request.url.includes('script.googleusercontent.com')
-  ) {
+  const url = new URL(req.url);
+
+  // Apps Script / API requests always go straight to network
+  if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) {
     return;
   }
 
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, clone);
-          });
-        }
-        return response;
-      })
-      .catch(() => caches.match(event.request).then((res) => res || caches.match('./index.html')))
-  );
+  // Same-origin pages & assets: Network-First with Cache Fallback
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+    );
+  }
 });
